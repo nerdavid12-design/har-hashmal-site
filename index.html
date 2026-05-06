@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הר החשמל — חשמלאי בירושלים | 5.0★ ב-Google</title>
+    <meta name="description" content="חשמלאי מוסמך בירושלים. לוחות חשמל, תקלות חשמל, שקעים ותאורה, קריאות חירום. 5.0 כוכבים ב-Google.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&family=Frank+Ruhl+Libre:ital@0;1&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #F5EFE0;
+            color: #1F1A14;
+            font-family: 'Alef', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* HEADER / NAV */
+        header {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #F5EFE0;
+            border-bottom: 1px solid #1F1A14;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .cta-button {
+            background-color: #E8B83C;
+            color: #1F1A14;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-family: 'Alef', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            border: 1px solid #1F1A14;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #1F1A14;
+            color: #E8B83C;
+        }
+
+        .secondary-button {
+            background-color: transparent;
+            color: #1F1A14;
+            border: 1px solid #1F1A14;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.95rem;
+            font-family: 'Alef', sans-serif;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .secondary-button:hover {
+            background-color: #C5D4CC;
+            color: #1F1A14;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 4rem 2rem;
+            align-items: center;
+            background-color: #F5EFE0;
+        }
+
+        .hero-text {
+            order: 2; /* RTL: text on left */
+        }
+
+        .hero-text .eyebrow {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-text h1 .italic {
+            font-family: 'Frank Ruhl Libre', serif;
+            font-style: italic;
+            color: #C9A24A;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-buttons a {
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .direct-phone {
+            font-size: 0.95rem;
+            margin-top: 1rem;
+        }
+
+        .direct-phone a {
+            color: #1F1A14;
+            text-decoration: none;
+            font-weight: 700;
+            border-bottom: 1px solid #1F1A14;
+        }
+
+        .direct-phone a:hover {
+            color: #E8B83C;
+            border-bottom-color: #E8B83C;
+        }
+
+        .hero-image {
+            order: 1; /* RTL: image on right */
+            width: 100%;
+            height: 450px;
+            background-color: #E0D9CC;
+            border: 1px solid #1F1A14;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            color: #999;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* MARQUEE STRIP */
+        .marquee-container {
+            overflow: hidden;
+            border-top: 1px solid #1F1A14;
+            border-bottom: 1px solid #1F1A14;
+            background-color: #F5EFE0;
+            padding: 1rem 0;
+        }
+
+        .marquee {
+            display: flex;
+            gap: 2rem;
+            white-space: nowrap;
+            animation: scroll-rtl 30s linear infinite;
+            direction: rtl;
+        }
+
+        .marquee-item {
+            flex-shrink: 0;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes scroll-rtl {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* REVIEWS SECTION */
+        .reviews-section {
+            padding: 4rem 2rem;
+            background-color: #F5EFE0;
+        }
+
+        .reviews-header {
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .reviews-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .reviews-header .subtitle {
+            font-family: 'Frank Ruhl Libre', serif;
+            font-style: italic;
+            color: #C9A24A;
+            font-size: 1.1rem;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+
+        .review-card {
+            border: 1px solid #1F1A14;
+            padding: 2rem;
+            background-color: #FEFBF5;
+        }
+
+        .review-author {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .review-date {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .review-text {
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .reviews-footer {
+            text-align: center;
+        }
+
+        .reviews-footer a {
+            font-family: 'Frank Ruhl Libre', serif;
+            font-style: italic;
+            color: #C9A24A;
+            text-decoration: none;
+            font-weight: 700;
+            border-bottom: 1px solid #C9A24A;
+            font-size: 0.95rem;
+        }
+
+        .reviews-footer a:hover {
+            color: #1F1A14;
+            border-bottom-color: #1F1A14;
+        }
+
+        /* SERVICES SECTION */
+        .services-section {
+            padding: 4rem 2rem;
+            background-color: #F5EFE0;
+        }
+
+        .services-section h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            border: 1px solid #1F1A14;
+            padding: 2rem;
+            background-color: #FEFBF5;
+            text-align: center;
+        }
+
+        .service-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ABOUT SECTION */
+        .about-section {
+            padding: 4rem 2rem;
+            background-color: #F5EFE0;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-section h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .about-section p {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 2rem;
+            background-color: #1F1A14;
+            color: #F5EFE0;
+            text-align: center;
+            border-top: 1px solid #E8B83C;
+        }
+
+        footer a {
+            color: #E8B83C;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* GALLERY SECTION */
+        .gallery-section {
+            padding: 4rem 2rem;
+            background-color: #F5EFE0;
+            border-top: 1px solid #1F1A14;
+        }
+
+        .gallery-section h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            text-align: center;
+        }
+
+        .gallery-section .gallery-subtitle {
+            font-family: 'Frank Ruhl Libre', serif;
+            font-style: italic;
+            color: #C9A24A;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 1rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            border: 1px solid #1F1A14;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.03);
+        }
+
+        .gallery-item:first-child {
+            grid-row: span 2;
+            height: 500px;
+            border-left: 1px solid #1F1A14;
+        }
+
+        .gallery-item:not(:first-child) {
+            height: 249px;
+            border-bottom: 1px solid #1F1A14;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            background: rgba(31, 26, 20, 0.75);
+            color: #F5EFE0;
+            font-size: 0.8rem;
+            padding: 0.5rem 0.75rem;
+            font-family: 'Alef', sans-serif;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+            .gallery-item:first-child {
+                grid-row: auto;
+                height: 260px;
+                border-left: none;
+                border-bottom: 1px solid #1F1A14;
+            }
+            .gallery-item:not(:first-child) {
+                height: 220px;
+            }
+        }
+
+        /* MOBILE STICKY CTA BAR */
+        .mobile-cta-bar {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #F5EFE0;
+            border-top: 1px solid #1F1A14;
+            padding: 1rem;
+            z-index: 1000;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .mobile-cta-bar a {
+            text-decoration: none;
+            text-align: center;
+            padding: 0.75rem;
+            font-weight: 700;
+            border: 1px solid #1F1A14;
+            display: block;
+        }
+
+        .mobile-cta-bar .cta-button {
+            padding: 0.75rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 2rem 1rem;
+                gap: 1.5rem;
+            }
+
+            .hero-text {
+                order: 1;
+            }
+
+            .hero-image {
+                order: 2;
+                height: 300px;
+            }
+
+            .hero-text h1 {
+                font-size: clamp(1.5rem, 5vw, 2.2rem);
+            }
+
+            .mobile-cta-bar {
+                display: grid;
+            }
+
+            body {
+                padding-bottom: 120px;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons a {
+                width: 100%;
+                text-align: center;
+            }
+
+            .cta-button, .secondary-button {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 1rem;
+            }
+
+            .reviews-section,
+            .services-section,
+            .about-section {
+                padding: 2rem 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .cta-button {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- SCHEMA.ORG JSON-LD -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "הר החשמל",
+        "description": "חשמלאי מוסמך בירושלים - לוחות חשמל, תקלות חשמל, שקעים ותאורה, קריאות חירום",
+        "telephone": "+972547604481",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "ירושלים",
+            "addressLocality": "ירושלים",
+            "addressCountry": "IL"
+        },
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5.0",
+            "ratingCount": "4"
+        },
+        "priceRange": "₪₪",
+        "url": "https://har-hashmal.com",
+        "openingHours": "Mo-Su 07:00-23:00"
+    }
+    </script>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" height="80" aria-label="הר החשמל לוגו">
+                <defs>
+                    <clipPath id="logo-diamond-clip">
+                        <path d="M100 8 L192 100 L100 192 L8 100 Z"/>
+                    </clipPath>
+                </defs>
+                <!-- White fill -->
+                <path d="M100 8 L192 100 L100 192 L8 100 Z" fill="white"/>
+                <!-- Gold mountain, clipped to diamond -->
+                <polygon points="100,18 185,148 15,148" fill="#D4900A" clip-path="url(#logo-diamond-clip)"/>
+                <!-- White inner rhombus (peak highlight) -->
+                <polygon points="100,118 136,148 100,178 64,148" fill="white"/>
+                <!-- Lightning bolt -->
+                <polyline points="112,44 95,87 110,87 90,133" fill="none" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Outer diamond border -->
+                <path d="M100 8 L192 100 L100 192 L8 100 Z" fill="none" stroke="#1A1A1A" stroke-width="10"/>
+                <!-- Business name -->
+                <text x="100" y="232" text-anchor="middle" font-family="Alef, sans-serif" font-weight="700" font-size="30" fill="#1A1A1A">הר החשמל</text>
+                <!-- Tagline -->
+                <text x="100" y="256" text-anchor="middle" font-family="Alef, sans-serif" font-size="13" fill="#666">!רמה אחת מעל</text>
+            </svg>
+        </div>
+        <a href="tel:054-760-4481" class="cta-button">התקשרו עכשיו</a>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-image">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" style="width:100%;height:100%;display:block;" aria-label="חשמלאי עובד בלוח חשמל">
+                <defs>
+                    <radialGradient id="light" cx="35%" cy="40%" r="55%">
+                        <stop offset="0%" stop-color="#B8762A" stop-opacity="0.45"/>
+                        <stop offset="60%" stop-color="#3D2A10" stop-opacity="0.2"/>
+                        <stop offset="100%" stop-color="#0A0704" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="panelbg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#1C1208"/>
+                        <stop offset="100%" stop-color="#0E0B06"/>
+                    </linearGradient>
+                    <linearGradient id="wireAmber" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#8B5E1A"/>
+                        <stop offset="50%" stop-color="#D4922A"/>
+                        <stop offset="100%" stop-color="#8B5E1A"/>
+                    </linearGradient>
+                    <linearGradient id="wireCopper" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#6B3D1A"/>
+                        <stop offset="50%" stop-color="#B8621A"/>
+                        <stop offset="100%" stop-color="#6B3D1A"/>
+                    </linearGradient>
+                    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#C49060"/>
+                        <stop offset="100%" stop-color="#8B5E38"/>
+                    </linearGradient>
+                    <filter id="glow">
+                        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                        <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                </defs>
+
+                <!-- Dark background - utility room -->
+                <rect width="600" height="480" fill="url(#panelbg)"/>
+
+                <!-- Warm ambient light pool -->
+                <ellipse cx="210" cy="190" rx="260" ry="200" fill="url(#light)" opacity="0.9"/>
+
+                <!-- Electrical panel body -->
+                <rect x="320" y="60" width="220" height="340" rx="2" fill="#2A1F0E" stroke="#4A3520" stroke-width="1.5"/>
+                <rect x="330" y="70" width="200" height="320" rx="1" fill="#1E160A" stroke="#3A2810" stroke-width="1"/>
+
+                <!-- Circuit breaker rows -->
+                <g fill="#3D2E18" stroke="#5A4525" stroke-width="0.8">
+                    <rect x="340" y="85" width="80" height="22" rx="1"/>
+                    <rect x="340" y="113" width="80" height="22" rx="1"/>
+                    <rect x="340" y="141" width="80" height="22" rx="1"/>
+                    <rect x="340" y="169" width="80" height="22" rx="1"/>
+                    <rect x="340" y="197" width="80" height="22" rx="1"/>
+                    <rect x="340" y="225" width="80" height="22" rx="1"/>
+                    <rect x="340" y="253" width="80" height="22" rx="1"/>
+                    <rect x="430" y="85" width="80" height="22" rx="1"/>
+                    <rect x="430" y="113" width="80" height="22" rx="1"/>
+                    <rect x="430" y="141" width="80" height="22" rx="1"/>
+                    <rect x="430" y="169" width="80" height="22" rx="1"/>
+                    <rect x="430" y="197" width="80" height="22" rx="1"/>
+                    <rect x="430" y="225" width="80" height="22" rx="1"/>
+                    <rect x="430" y="253" width="80" height="22" rx="1"/>
+                </g>
+
+                <!-- Breaker switches (small toggles) -->
+                <g fill="#C9A24A" filter="url(#glow)">
+                    <rect x="368" y="91" width="22" height="10" rx="1"/>
+                    <rect x="368" y="119" width="22" height="10" rx="1"/>
+                    <rect x="368" y="203" width="22" height="10" rx="1"/>
+                    <rect x="368" y="231" width="22" height="10" rx="1"/>
+                    <rect x="458" y="91" width="22" height="10" rx="1"/>
+                    <rect x="458" y="147" width="22" height="10" rx="1"/>
+                    <rect x="458" y="203" width="22" height="10" rx="1"/>
+                </g>
+                <g fill="#4A3520">
+                    <rect x="368" y="147" width="22" height="10" rx="1"/>
+                    <rect x="368" y="175" width="22" height="10" rx="1"/>
+                    <rect x="368" y="259" width="22" height="10" rx="1"/>
+                    <rect x="458" y="119" width="22" height="10" rx="1"/>
+                    <rect x="458" y="175" width="22" height="10" rx="1"/>
+                    <rect x="458" y="231" width="22" height="10" rx="1"/>
+                    <rect x="458" y="259" width="22" height="10" rx="1"/>
+                </g>
+
+                <!-- Wires coming out of panel - copper coloured -->
+                <g stroke-width="5" stroke-linecap="round" fill="none">
+                    <path d="M320 100 Q260 100 220 140" stroke="#D4922A" opacity="0.9"/>
+                    <path d="M320 130 Q255 130 215 175" stroke="#B8621A" opacity="0.8"/>
+                    <path d="M320 160 Q250 165 205 210" stroke="#D4922A" opacity="0.85"/>
+                    <path d="M320 190 Q248 195 200 240" stroke="#8B5E1A" opacity="0.7"/>
+                    <path d="M320 220 Q252 228 208 275" stroke="#C4841A" opacity="0.8"/>
+                </g>
+                <!-- Wire insulation highlights -->
+                <g stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.4">
+                    <path d="M320 99 Q260 99 220 139" stroke="#F0C060"/>
+                    <path d="M320 129 Q255 129 215 174" stroke="#E0A040"/>
+                    <path d="M320 159 Q250 164 205 209" stroke="#F0C060"/>
+                </g>
+
+                <!-- LEFT HAND (foreground, holding screwdriver) -->
+                <g transform="translate(90, 200)">
+                    <!-- Palm -->
+                    <ellipse cx="70" cy="80" rx="38" ry="28" fill="url(#skin)" transform="rotate(-15 70 80)"/>
+                    <!-- Thumb -->
+                    <ellipse cx="42" cy="68" rx="12" ry="20" fill="#C49060" transform="rotate(30 42 68)"/>
+                    <!-- Index finger -->
+                    <rect x="68" y="38" width="14" height="42" rx="7" fill="#C49060" transform="rotate(-8 75 60)"/>
+                    <!-- Middle finger -->
+                    <rect x="84" y="35" width="14" height="45" rx="7" fill="#B8845A" transform="rotate(-3 91 57)"/>
+                    <!-- Ring finger -->
+                    <rect x="99" y="40" width="13" height="40" rx="6" fill="#B07848" transform="rotate(5 105 60)"/>
+                    <!-- Pinky -->
+                    <rect x="112" y="50" width="11" height="32" rx="5" fill="#A86C3A" transform="rotate(12 117 66)"/>
+                    <!-- Screwdriver handle -->
+                    <rect x="55" y="18" width="18" height="50" rx="4" fill="#8B3A1A"/>
+                    <rect x="57" y="16" width="14" height="8" rx="2" fill="#6B2A10"/>
+                    <!-- Screwdriver shaft -->
+                    <rect x="62" y="68" width="6" height="55" rx="1" fill="#A0A0A0"/>
+                    <rect x="61" y="120" width="8" height="6" rx="1" fill="#808080"/>
+                    <!-- Knuckle shading -->
+                    <ellipse cx="75" cy="60" rx="4" ry="2" fill="#8B5E38" opacity="0.5"/>
+                    <ellipse cx="91" cy="57" rx="4" ry="2" fill="#8B5E38" opacity="0.5"/>
+                    <ellipse cx="106" cy="61" rx="3" ry="2" fill="#8B5E38" opacity="0.5"/>
+                </g>
+
+                <!-- RIGHT HAND (background, steadying wire) -->
+                <g transform="translate(140, 290)" opacity="0.85">
+                    <ellipse cx="60" cy="50" rx="32" ry="20" fill="#A0723A" transform="rotate(-30 60 50)"/>
+                    <rect x="55" y="18" width="12" height="36" rx="6" fill="#B07848" transform="rotate(-10 61 36)"/>
+                    <rect x="70" y="22" width="12" height="32" rx="6" fill="#A06838" transform="rotate(-3 76 38)"/>
+                    <rect x="84" y="30" width="11" height="26" rx="5" fill="#966030" transform="rotate(8 89 43)"/>
+                    <!-- Wire being held -->
+                    <path d="M30 55 Q60 50 100 45" stroke="#D4922A" stroke-width="5" fill="none" stroke-linecap="round"/>
+                    <path d="M30 54 Q60 49 100 44" stroke="#F0C060" stroke-width="1.5" fill="none" opacity="0.4" stroke-linecap="round"/>
+                </g>
+
+                <!-- Wrist / sleeve (work shirt) -->
+                <rect x="90" y="355" width="75" height="80" rx="5" fill="#2A3525" opacity="0.9"/>
+                <rect x="240" y="395" width="65" height="65" rx="5" fill="#2A3525" opacity="0.75"/>
+
+                <!-- Warm light overlay on hands -->
+                <ellipse cx="175" cy="290" rx="140" ry="120" fill="#B8762A" opacity="0.12"/>
+
+                <!-- Dark vignette edges -->
+                <rect width="600" height="480" fill="url(#panelbg)" opacity="0.35" style="mix-blend-mode:multiply"/>
+                <rect x="0" y="360" width="600" height="120" fill="#0A0704" opacity="0.6"/>
+                <rect x="280" y="0" width="320" height="480" fill="#0A0704" opacity="0.35"/>
+            </svg>
+        </div>
+        <div class="hero-text">
+            <div class="eyebrow">⭐ 5.0 · 4 ביקורות בגוגל</div>
+            <h1>שירות חשמל מוסמך ואמין — <span class="italic">בירושלים והסביבה.</span></h1>
+            <div class="hero-buttons">
+                <a href="tel:054-760-4481" class="cta-button">התקשרו</a>
+                <a href="https://wa.me/972547604481" class="secondary-button">דברו איתנו</a>
+            </div>
+            <div class="direct-phone">או חייגו ישירות: <a href="tel:054-760-4481">054-760-4481</a></div>
+        </div>
+    </section>
+
+    <!-- MARQUEE STRIP -->
+    <div class="marquee-container">
+        <div class="marquee">
+            <span class="marquee-item">חשמלאי מוסמך</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">עבודה בטוחה ותקנית</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">הגעה מהירה</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">מחיר הוגן</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">4 ביקורות חמש כוכבים</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">זמינות גם בערב</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">חשמלאי מוסמך</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">עבודה בטוחה ותקנית</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">הגעה מהירה</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">מחיר הוגן</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">4 ביקורות חמש כוכבים</span>
+        </div>
+    </div>
+
+    <!-- REVIEWS SECTION -->
+    <section class="reviews-section">
+        <div class="reviews-header">
+            <h2>מה אומרים עלינו ב-Google</h2>
+            <div class="subtitle">4 ביקורות · 5.0 כוכבים</div>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-author">משה רוטנשטרייך</div>
+                <div class="review-date">לפני 4 שנים</div>
+                <div class="review-text">ראובן מקצועי מעולה, נחמד ואדיב. הגיע והחליף גוף חימום לדוד שמש אפילו בשעות הערב. בדק את החיבורים והתרמוסטט תחילה לפני שהחליף — כדי לוודא שזה באמת מה שצריך. ממליץ בחום.</div>
+            </div>
+            <div class="review-card">
+                <div class="review-author">אהרן פ.</div>
+                <div class="review-date">לפני 3 שנים</div>
+                <div class="review-text">הדוד שלנו התקלקל והחשמל בבית יצא. ראובן הגיע ביום שישי בחורף ועשה עבודה מצוינת — מקצועי, נקי ומדויק. דאג לזהות את התקלה נכון כדי שהחשמל לא יצא שוב. ממליץ מאוד.</div>
+            </div>
+            <div class="review-card">
+                <div class="review-author">יוסף רביבו</div>
+                <div class="review-date">לפני שנה</div>
+                <div class="review-text">שירות מקצועי ונעים מאוד, ממליץ בחום!</div>
+            </div>
+        </div>
+        <div class="reviews-footer">
+            <a href="https://maps.app.goo.gl/maWV5isdwYNKQ1sR7" target="_blank">לקריאת כל 4 הביקורות בגוגל ←</a>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services-section">
+        <h2>השירותים שלנו</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>לוחות חשמל</h3>
+                <p>התקנה, שדרוג ותיקון לוחות. עמידה בתקן וביקורת.</p>
+            </div>
+            <div class="service-card">
+                <h3>תקלות חשמל</h3>
+                <p>איתור קצרים, ממסרים, בעיות הארקה, ודוד שמש.</p>
+            </div>
+            <div class="service-card">
+                <h3>שקעים ותאורה</h3>
+                <p>התקנת שקעים, מתגים, נקודות תאורה, ועדכוני חשמל.</p>
+            </div>
+            <div class="service-card">
+                <h3>קריאות חירום</h3>
+                <p>הגעה מהירה גם בשעות הלילה, בסופי שבוע וחגים.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="gallery-section">
+        <h2>מהעבודות שלנו</h2>
+        <div class="gallery-subtitle">תאורה, לוחות, ותשתיות — עבודה שנראית טוב כמו שהיא עובדת.</div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="photos/gm1.jpg" alt="תאורת LED בבית כנסת בירושלים — עבודת הר החשמל" loading="lazy">
+                <div class="gallery-caption">תאורת תקרה — בית כנסת, ירושלים</div>
+            </div>
+            <div class="gallery-item">
+                <img src="photos/gm2.jpg" alt="נקודות אור בתקרת בטון גיאומטרית — עבודת הר החשמל" loading="lazy">
+                <div class="gallery-caption">ספוטים בתקרה אדריכלית</div>
+            </div>
+            <div class="gallery-item">
+                <img src="photos/gm3.jpg" alt="תאורת LED בפרגולה חיצונית — עבודת הר החשמל" loading="lazy">
+                <div class="gallery-caption">תאורת פרגולה — רצועות LED</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section">
+        <h2>החשמלאי האמין שלכם בירושלים</h2>
+        <p>עבודות חשמל לא בוחרות שעה. כשנסגר לוח, כשנחרך שקע, כשמגיע מפקח — אתם צריכים מישהו מוסמך, מהיר, וישר.</p>
+        <p>אנחנו עובדים לפי כל התקנים, מתעדים הכל כנדרש, ולא גובים פרמיה על חירום. זה מה שלקוחות בירושלים כבר מכירים.</p>
+        <p>התקשרו — נהיה שם תוך דקות.</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>הר החשמל · חשמלאי מוסמך בירושלים</p>
+        <p>📞 <a href="tel:054-760-4481">054-760-4481</a> · 💬 <a href="https://wa.me/972547604481">WhatsApp</a></p>
+        <p style="margin-top: 1rem; font-size: 0.85rem; color: #999;">© 2026 כל הזכויות שמורות</p>
+    </footer>
+
+    <!-- MOBILE STICKY CTA BAR -->
+    <div class="mobile-cta-bar">
+        <a href="tel:054-760-4481" class="cta-button">התקשרו</a>
+        <a href="https://wa.me/972547604481" class="secondary-button">WhatsApp</a>
+    </div>
+</body>
+</html>
