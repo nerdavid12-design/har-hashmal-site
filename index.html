@@ -33,9 +33,36 @@
         }
 
         .logo {
-            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            height: 120px;
+            width: auto;
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .logo-name {
+            font-size: 1.6rem;
             font-weight: 700;
-            letter-spacing: -0.5px;
+            color: #1F1A14;
+            line-height: 1.1;
+        }
+
+        .logo-tagline {
+            font-size: 0.85rem;
+            color: #666;
+            font-family: 'Frank Ruhl Libre', serif;
+            font-style: italic;
         }
 
         .cta-button {
@@ -463,9 +490,22 @@
         /* RESPONSIVE */
         @media (max-width: 768px) {
             header {
-                flex-direction: column;
-                gap: 1rem;
-                text-align: center;
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 0.75rem;
+                padding: 1rem;
+            }
+
+            .logo-icon {
+                height: 70px;
+            }
+
+            .logo-name {
+                font-size: 1.2rem;
+            }
+
+            .header-cta {
+                display: none;
             }
 
             .hero {
@@ -568,29 +608,24 @@
     <!-- HEADER -->
     <header>
         <div class="logo">
-            <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" height="240" aria-label="הר החשמל לוגו">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="logo-icon" aria-hidden="true">
                 <defs>
                     <clipPath id="logo-diamond-clip">
                         <path d="M100 8 L192 100 L100 192 L8 100 Z"/>
                     </clipPath>
                 </defs>
-                <!-- White fill -->
                 <path d="M100 8 L192 100 L100 192 L8 100 Z" fill="white"/>
-                <!-- Gold mountain, clipped to diamond -->
                 <polygon points="100,18 185,148 15,148" fill="#D4900A" clip-path="url(#logo-diamond-clip)"/>
-                <!-- White inner rhombus (peak highlight) -->
                 <polygon points="100,118 136,148 100,178 64,148" fill="white"/>
-                <!-- Lightning bolt -->
                 <polyline points="112,44 95,87 110,87 90,133" fill="none" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-                <!-- Outer diamond border -->
                 <path d="M100 8 L192 100 L100 192 L8 100 Z" fill="none" stroke="#1A1A1A" stroke-width="10"/>
-                <!-- Business name -->
-                <text x="100" y="232" text-anchor="middle" font-family="Alef, sans-serif" font-weight="700" font-size="30" fill="#1A1A1A">הר החשמל</text>
-                <!-- Tagline -->
-                <text x="100" y="256" text-anchor="middle" font-family="Alef, sans-serif" font-size="13" fill="#666">!רמה אחת מעל</text>
             </svg>
+            <div class="logo-text">
+                <div class="logo-name">הר החשמל</div>
+                <div class="logo-tagline">רמה אחת מעל!</div>
+            </div>
         </div>
-        <a href="tel:054-760-4481" class="cta-button">התקשרו עכשיו</a>
+        <a href="tel:054-760-4481" class="cta-button header-cta">התקשרו עכשיו</a>
     </header>
 
     <!-- HERO SECTION -->
@@ -744,8 +779,7 @@
             <div class="eyebrow">⭐ 5.0 · 4 ביקורות בגוגל</div>
             <h1>שירות חשמל מוסמך ואמין — <span class="italic">בירושלים והסביבה.</span></h1>
             <div class="hero-buttons">
-                <a href="tel:054-760-4481" class="cta-button">התקשרו</a>
-                <a href="https://wa.me/972547604481" class="secondary-button">דברו איתנו</a>
+                <a href="https://wa.me/972547604481" class="secondary-button">WhatsApp</a>
             </div>
             <div class="direct-phone">או חייגו ישירות: <a href="tel:054-760-4481">054-760-4481</a></div>
         </div>
